@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Admin Product Approval{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Product Approval</h2>
+
+    <div class="mb-3">
+        <a href="?status=pending" class="btn btn-warning">Pending</a>
+        <a href="?status=approved" class="btn btn-success">Approved</a>
+        <a href="?status=rejected" class="btn btn-danger">Rejected</a>
+        <a href="{% url 'products:admin_product_list' %}" class="btn btn-secondary">All</a>
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Seller</th>
+                <th>SKU</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Payment</th>
+                <th>Shipping</th>
+                <th>Status</th>
+                <th>Images</th>
+                <th>Action</th>
+                <th>Live on Main</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in products %}
+            <tr>
+                <td>{{ p.seller.user.username }}</td>
+                <td>{{ p.sku }}</td>
+                <td>{{ p.title }}</td>
+                <td>{{ p.description|default:"-" }}</td>
+                <td>₹{{ p.price }}</td>
+                <td>{{ p.stock }}</td>
+                <td>{{ p.get_payment_mode_display }}</td>
+                <td>{{ p.get_shipping_by_display }}</td>
+                <td>
+                    {% if p.status == "pending" %}
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    {% elif p.status == "approved" %}
+                        <span class="badge bg-success">Approved</span>
+                    {% else %}
+                        <span class="badge bg-danger">Rejected</span>
+                    {% endif %}
+                </td>
+<td>
+    {% for img in p.images %}
+        <img src="{{ img.url }}" alt="img" width="50" height="50" class="me-1 mb-1 img-thumbnail"
+             style="cursor:pointer;"
+             data-bs-toggle="modal"
+             data-bs-target="#imageModal"
+             data-bs-src="{{ img.url }}">
+    {% endfor %}
+</td>
+
+                <td>
+                    {% if p.status != "approved" %}
+<a href="{% url 'products:admin_product_update_status' product_id=p.id action='approve' %}" class="btn btn-sm btn-success">Approve</a>
+
+                    {% endif %}
+                    {% if p.status != "rejected" %}
+<a href="{% url 'products:admin_product_update_status' product_id=p.id action='reject' %}" class="btn btn-sm btn-danger">Reject</a>
+                    {% endif %}
+                </td>
+                <td>
+    {% if not p.live_on_main %}
+        <a href="{% url 'products:admin_product_update_live' product_id=p.id action='enable' %}" 
+           class="btn btn-sm btn-primary">Enable</a>
+    {% else %}
+        <a href="{% url 'products:admin_product_update_live' product_id=p.id action='disable' %}" 
+           class="btn btn-sm btn-secondary">Disable</a>
+    {% endif %}
+</td>
+
+                <td>
+    <a href="{% url 'products:product_detail' pk=p.id %}" class="btn btn-sm btn-info">View Details</a>
+</td>
+
+            </tr>
+            {% empty %}
+            <tr><td colspan="11" class="text-center">No products found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <nav aria-label="Page navigation">
+        <ul class="pagination">
+            {% if products.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ products.previous_page_number }}{% if status_filter %}&status={{ status_filter }}{% endif %}">Previous</a>
+            </li>
+            {% endif %}
+            <li class="page-item disabled"><span class="page-link">{{ products.number }} / {{ products.paginator.num_pages }}</span></li>
+            {% if products.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ products.next_page_number }}{% if status_filter %}&status={{ status_filter }}{% endif %}">Next</a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+</div>
+
+
+<!-- Image Modal -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content bg-transparent border-0">
+      <div class="modal-body p-0">
+        <img id="modalImage" src="" class="img-fluid w-100" alt="Full Size">
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+    const imageModal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+
+    imageModal.addEventListener('show.bs.modal', function (event) {
+        const trigger = event.relatedTarget;
+        const src = trigger.getAttribute('data-bs-src');
+        modalImage.src = src;
+    });
+});
+</script>
+
+{% endblock %}

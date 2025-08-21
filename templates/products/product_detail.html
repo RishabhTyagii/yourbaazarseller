@@ -1,0 +1,246 @@
+{% extends 'base.html' %}
+
+
+
+{% load static %}
+
+  {% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'css/productdetail.css' %}">
+
+{% endblock %}
+
+{% block title %}Product Detail{% endblock %}
+
+{% block content %}
+<!-- Animated background elements -->
+<div class="background-animation">
+  <div class="circle-animation"></div>
+  <div class="circle-animation"></div>
+  <div class="circle-animation"></div>
+</div>
+
+<div class="container product-detail-container">
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'products:list' %}">Products</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ product.title }}</li>
+    </ol>
+  </nav>
+
+  <div class="row">
+    <!-- Product Images -->
+    <div class="col-lg-6">
+      {% if images %}
+        <div class="main-image-container mb-3">
+          <img src="{{ images.0.url }}" id="mainProductImage" class="main-product-image" alt="{{ product.title }}">
+        </div>
+        
+        <div class="thumbnail-container">
+          {% for img in images %}
+            <img src="{{ img.url }}" class="thumbnail-image" 
+                 data-src="{{ img.url }}"
+                 data-bs-toggle="modal"
+                 data-bs-target="#imageModal"
+                 data-bs-src="{{ img.url }}">
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="no-image-placeholder">
+          <i class="fas fa-image"></i>
+          <p>No image available</p>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Product Details -->
+    <div class="col-lg-6">
+      <div class="product-info-section ">
+        <div class="title-section linked-product-section">
+          <h1 class="product-title">{{ product.title }}</h1>
+          <span class="product-sku">SKU: {{ product.sku }}</span>
+        </div>
+        
+        <div class="price-section">
+          <h2 class="price">₹{{ product.price }}</h2>
+          {% if product.minimum_shipping %}
+            <p class="shipping-cost linked-product-section">+ ₹{{ product.minimum_shipping }} shipping</p>
+          {% endif %}
+        </div>
+        
+        <div class="stock-section">
+          {% if product.stock > 10 %}
+            <span class="stock-badge in-stock">In Stock ({{ product.stock }})</span>
+          {% elif product.stock > 0 %}
+            <span class="stock-badge low-stock">Low Stock ({{ product.stock }})</span>
+          {% else %}
+            <span class="stock-badge out-of-stock">Out of Stock</span>
+          {% endif %}
+        </div>
+        
+        <div class="seller-section linked-product-section">
+          <p><strong>Seller Name:</strong> {{ product.seller.business_name }}</p>
+          <p><strong>GST:</strong> {{ product.seller.gst_number }}</p>
+          <p><strong>Address:</strong> {{ product.seller.address }}</p>
+          <p><strong>Email:</strong> {{ product.seller.user.email }}</p>
+          <p><strong>Phone:</strong> {{ product.seller.phone_number }}</p>
+        </div>
+        
+        <div class="description-section linked-product-section">
+          <h3>Description</h3>
+          <p>{{ product.description|default:"No description available." }}</p>
+        </div>
+        
+        {% if extended_product %}
+        <div class="linked-product-section">
+          <h3>Linked Extended Product</h3>
+          <p><strong>Title:</strong> {{ extended_product.title }}</p>
+          <p><strong>SKU:</strong> {{ extended_product.sku }}</p>
+          <p><strong>Size:</strong> {{ extended_product.size }}</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Specifications -->
+  <div class="specs-section linked-product-section">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="specs-card  ">
+          <h3>Dimensions & Weight</h3>
+          <div class="specs-grid linked-product-section">
+            <div class="spec-item">
+              <span class="spec-label">Length</span>
+              <span class="spec-value">{{ product.length }} cm</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Width</span>
+              <span class="spec-value">{{ product.width }} cm</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Height</span>
+              <span class="spec-value">{{ product.height }} cm</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Weight</span>
+              <span class="spec-value">{{ product.weight }} kg</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Minimum Shipping</span>
+              <span class="spec-value">₹{{ product.minimum_shipping }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6">
+        <div class="specs-card linked-product-section">
+          <h3>Size Information</h3>
+          <div class="specs-grid linked-product-section ">
+            <div class="spec-item">
+              <span class="spec-label">Size</span>
+              <span class="spec-value">{{ product.size|default:"-" }}</span>
+            </div>
+            <div class="spec-item full-width">
+              <span class="spec-label">Size Price Explanation</span>
+              <span class="spec-value">{{ product.size_price_explanation|default:"-" }}</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="specs-card linked-product-section">
+          <h3>Additional Information</h3>
+          <div class="specs-grid ">
+            <div class="spec-item">
+              <span class="spec-label">Payment Mode</span>
+              <span class="spec-value">{{ product.get_payment_mode_display }}</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Shipping By</span>
+              <span class="spec-value spec-valuex ">{{ product.get_shipping_by_display }}</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Status</span>
+              <span class="spec-value">{{ product.get_status_display }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="back-button-container">
+    <a href="{% url 'products:admin_product_list' %}" class="back-button">
+      <i class="fas fa-arrow-left"></i>Back to Products
+    </a>
+    
+  </div>
+</div>
+<!-- Image Modal -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content bg-transparent border-0">
+      <div class="modal-body p-0">
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        <img id="modalImage" src="" class="modal-product-image" alt="Full Size">
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+    // Image modal functionality
+    const imageModal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+    
+    imageModal.addEventListener('show.bs.modal', function (event) {
+        const trigger = event.relatedTarget;
+        const src = trigger.getAttribute('data-bs-src');
+        modalImage.src = src;
+    });
+    
+    // Thumbnail click to change main image
+    const thumbnails = document.querySelectorAll('.thumbnail-image');
+    const mainImage = document.getElementById('mainProductImage');
+    
+    if (thumbnails.length > 0 && mainImage) {
+        thumbnails.forEach(thumb => {
+            thumb.addEventListener('click', function() {
+                mainImage.src = this.getAttribute('data-src');
+                
+                // Add fade effect
+                mainImage.style.opacity = 0;
+                setTimeout(() => {
+                    mainImage.style.opacity = 1;
+                    mainImage.style.transition = 'opacity 0.5s ease';
+                }, 100);
+            });
+        });
+    }
+    
+    // Animation on scroll
+    const animatedElements = document.querySelectorAll('.specs-card, .product-info-section, .main-image-container');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = 1;
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    animatedElements.forEach(el => {
+        el.style.opacity = 0;
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        observer.observe(el);
+    });
+});
+</script>
+{% endblock %}

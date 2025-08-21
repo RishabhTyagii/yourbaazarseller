@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Upload Documents{% endblock %}
+{% block content %}
+
+<h3>Upload KYC Document</h3>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-primary">Upload</button>
+  <a class="btn btn-link" href="{% url 'verification:list' %}">My Documents</a>
+</form>
+
+<a href="{% url 'verification:dashboard' %}" class="btn btn-secondary mt-3">Dashboard</a>
+
+{% if form.non_field_errors %}
+  <div class="alert alert-danger mt-3">
+    {{ form.non_field_errors }}
+  </div>
+{% endif %}
+
+{% if messages %}
+  <div class="mt-3">
+    {% for message in messages %}
+      <div class="alert alert-info">{{ message }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

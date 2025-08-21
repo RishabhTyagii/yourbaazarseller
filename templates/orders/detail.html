@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container py-4">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-primary mb-1">Order Details</h2>
+            <p class="text-muted">Order ID: {{ order.order_id }}</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'orders:list' %}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Back to Orders
+            </a>
+            <a href="{% url 'orders:invoice' order.pk %}" class="btn btn-success">
+                <i class="fas fa-file-invoice me-2"></i>Invoice
+            </a>
+        </div>
+    </div>
+
+    <!-- Status Card -->
+    <div class="card mb-4 border-0 shadow-sm">
+        <div class="card-body p-4">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h5 class="card-title fw-semibold">Order Status</h5>
+                    <div class="d-flex align-items-center mt-3">
+                        <span class="badge bg-{% if order.status == 'Delivered' %}success{% elif order.status == 'Processing' %}warning{% elif order.status == 'Cancelled' %}danger{% else %}info{% endif %} fs-6 p-2">
+                            {{ order.status }}
+                        </span>
+                        <p class="mb-0 ms-3 text-muted"><i class="far fa-clock me-1"></i>Created: {{ order.created_at }}</p>
+                    </div>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <h3 class="text-primary fw-bold">₹{{ order.price }}</h3>
+                    <p class="text-muted mb-0">Total Amount</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Left Column - Product & Payment Info -->
+        <div class="col-lg-8">
+            <!-- Product Information -->
+            <div class="card mb-4 border-0 shadow-sm">
+                <div class="card-header bg-light border-0 py-3">
+                    <h5 class="card-title mb-0"><i class="fas fa-box me-2 text-primary"></i>Product Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-sm-6 mb-3">
+                            <p class="text-muted mb-1">SKU</p>
+                            <p class="fw-semibold">{{ order.sku }}</p>
+                        </div>
+                        <div class="col-sm-6 mb-3">
+                            <p class="text-muted mb-1">Quantity</p>
+                            <p class="fw-semibold">{{ order.qty }}</p>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <p class="text-muted mb-1">Product Title</p>
+                        <p class="fw-semibold fs-6">{{ order.product_title }}</p>
+                    </div>
+                    <div class="mb-0">
+                        <p class="text-muted mb-1">Price</p>
+                        <p class="fw-semibold text-primary fs-5">₹{{ order.price }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Information -->
+            <div class="card mb-4 border-0 shadow-sm">
+                <div class="card-header bg-light border-0 py-3">
+                    <h5 class="card-title mb-0"><i class="fas fa-credit-card me-2 text-primary"></i>Payment Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-sm-6 mb-3">
+                            <p class="text-muted mb-1">Payment Method</p>
+                            <p class="fw-semibold">{{ order.payment_method }}</p>
+                        </div>
+                        <div class="col-sm-6 mb-3">
+                            <p class="text-muted mb-1">Payment Status</p>
+                            <p class="fw-semibold">
+                                <span class="badge bg-{% if order.status == 'Delivered' %}success{% elif order.status == 'Processing' %}warning{% elif order.status == 'Cancelled' %}danger{% else %}info{% endif %}">
+                                    {{ order.status }}
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column - Customer Info -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-light border-0 py-3">
+                    <h5 class="card-title mb-0"><i class="fas fa-user me-2 text-primary"></i>Customer Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <p class="text-muted mb-1">Name</p>
+                        <p class="fw-semibold">{{ order.customer_name }}</p>
+                    </div>
+                    <div class="mb-3">
+                        <p class="text-muted mb-1">Email</p>
+                        <p class="fw-semibold">{{ order.customer_email }}</p>
+                    </div>
+                    <div class="mb-3">
+                        <p class="text-muted mb-1">Phone</p>
+                        <p class="fw-semibold">{{ order.customer_phone }}</p>
+                    </div>
+                    <div class="mb-0">
+                        <p class="text-muted mb-1">Address</p>
+                        <p class="fw-semibold">{{ order.customer_address }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+    
+    .card {
+        border-radius: 12px;
+        transition: transform 0.2s ease-in-out;
+    }
+    
+    .card:hover {
+        transform: translateY(-2px);
+    }
+    
+    .card-header {
+        border-radius: 12px 12px 0 0 !important;
+    }
+    
+    .badge {
+        border-radius: 8px;
+        padding: 0.5em 0.8em;
+    }
+    
+    .btn {
+        border-radius: 8px;
+        padding: 0.5rem 1.5rem;
+        font-weight: 500;
+    }
+</style>
+
+{% endblock %}

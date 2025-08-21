@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — Become a Seller on YourBaazar</title>
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://yourbaazarseller.shop/register/">
+
+    <!-- Meta Description -->
+    <meta name="description" content="Register as a seller on YourBaazar and start selling online. Create your free seller account at YourBaazar Seller Hub and grow your business with India’s trusted e-commerce platform.">
+
+    <!-- Keywords -->
+    <meta name="keywords" content="register seller, yourbaazar seller registration, sell online india, yourbaazar seller hub, ecommerce seller signup, vendor registration, yourbaazarseller.shop">
+
+    <!-- Robots -->
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph for Social Media -->
+    <meta property="og:title" content="Register — Become a Seller on YourBaazar">
+    <meta property="og:description" content="Register your seller account on YourBaazar Seller Hub. Start selling online today and reach millions of buyers across India.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourbaazarseller.shop/register/">
+    <meta property="og:image" content="https://yourbaazarseller.shop/static/icons/logo.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Register — Become a Seller on YourBaazar">
+    <meta name="twitter:description" content="Register your seller account on YourBaazar Seller Hub. Start selling online today and grow your e-commerce business.">
+    <meta name="twitter:image" content="https://yourbaazarseller.shop/static/images/yourbaazar-seller-logo.png">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://yourbaazarseller.shop/static/icons/logo.png" type="image/png">
+
+    <!-- JSON-LD Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Register — Become a Seller on YourBaazar",
+      "url": "https://yourbaazarseller.shop/register/",
+      "description": "Create your seller account at YourBaazar Seller Hub and start selling online. Join now to expand your business with India's trusted marketplace.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "YourBaazar Seller",
+        "url": "https://yourbaazarseller.shop",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://yourbaazarseller.shop/static/icons/logo.png"
+        }
+      }
+    }
+    </script>
+
+    <!-- Bootstrap + FontAwesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<div class="register-container">
+  <!-- Animated background elements -->
+  <div class="bg-animation">
+    <div class="bg-circle bg-circle-1"></div>
+    <div class="bg-circle bg-circle-2"></div>
+    <div class="bg-circle bg-circle-3"></div>
+    <div class="bg-circle bg-circle-4"></div>
+  </div>
+  
+  <div class="register-card">
+    <div class="register-card-left">
+      <div class="register-illustration">
+        <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+          <path d="M150,350 L350,350 L350,150 L150,150 Z" fill="#f0f5ff" stroke="#4e54c8" stroke-width="5"/>
+          <circle cx="250" cy="200" r="50" fill="#6a6ef6"/>
+          <path d="M200,300 L300,300" stroke="#6a6ef6" stroke-width="8" stroke-linecap="round"/>
+          <path d="M220,250 L280,250" stroke="#6a6ef6" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2>Join Our Seller Community</h2>
+      <p>Start your journey as a seller and reach millions of potential customers</p>
+      <ul class="benefits-list">
+        <li>✓ Zero setup fees</li>
+        <li>✓ Marketing support</li>
+        <li>✓ Real-time analytics</li>
+        <li>✓ Secure payment processing</li>
+      </ul>
+    </div>
+    
+    <div class="register-card-right">
+      <div class="register-header">
+        <h2>Create Seller Account</h2>
+        <p>Already have an account? <a href="{% url 'accounts:login' %}">Sign in</a></p>
+      </div>
+      
+      <form method="post" class="register-form">{% csrf_token %}
+        {% for field in form %}
+        <div class="form-group">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}
+          <small class="form-help">{{ field.help_text }}</small>
+          {% endif %}
+          {% for error in field.errors %}
+          <div class="error-message">{{ error }}</div>
+          {% endfor %}
+        </div>
+        {% endfor %}
+        
+        <div class="form-footer">
+          <button type="submit" class="btn-register">
+            <span>Create Account</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </form>
+      
+   
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Base styles */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  body {
+    background-color: #f8fafc;
+    color: #334155;
+    overflow-x: hidden;
+  }
+  
+  /* Animation background */
+  .bg-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+  }
+  
+  .bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #6a6ef6, #4e54c8);
+    opacity: 0.1;
+    animation: move 25s infinite alternate;
+  }
+  
+  .bg-circle-1 {
+    width: 300px;
+    height: 300px;
+    top: -100px;
+    left: -100px;
+    animation-delay: 0s;
+  }
+  
+  .bg-circle-2 {
+    width: 500px;
+    height: 500px;
+    bottom: -150px;
+    right: -100px;
+    animation-delay: -5s;
+    animation-duration: 30s;
+  }
+  
+  .bg-circle-3 {
+    width: 200px;
+    height: 200px;
+    top: 50%;
+    left: 70%;
+    animation-delay: -10s;
+    animation-duration: 20s;
+  }
+  
+  .bg-circle-4 {
+    width: 400px;
+    height: 400px;
+    top: 60%;
+    left: 20%;
+    animation-delay: -15s;
+    animation-duration: 35s;
+  }
+  
+  @keyframes move {
+    0% {
+      transform: translate(0, 0) scale(1);
+    }
+    50% {
+      transform: translate(50px, 100px) scale(1.1);
+    }
+    100% {
+      transform: translate(100px, 200px) scale(1.2);
+    }
+  }
+  
+  /* Register container */
+  .register-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  
+  /* Register card */
+  .register-card {
+    display: flex;
+    width: 100%;
+    max-width: 1000px;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.8s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Left side */
+  .register-card-left {
+    flex: 1;
+    background: linear-gradient(135deg, #6a6ef6 0%, #4e54c8 100%);
+    color: white;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  .register-illustration {
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  
+  .register-illustration svg {
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+  }
+  
+  .register-card-left h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    font-weight: 600;
+  }
+  
+  .register-card-left p {
+    margin-bottom: 30px;
+    opacity: 0.9;
+    line-height: 1.6;
+  }
+  
+  .benefits-list {
+    list-style: none;
+  }
+  
+  .benefits-list li {
+    padding: 8px 0;
+    font-size: 16px;
+  }
+  
+  /* Right side */
+  .register-card-right {
+    flex: 1;
+    padding: 40px;
+  }
+  
+  .register-header {
+    margin-bottom: 30px;
+  }
+  
+  .register-header h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 8px;
+  }
+  
+  .register-header p {
+    color: #64748b;
+  }
+  
+  .register-header a {
+    color: #4e54c8;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  
+  .register-header a:hover {
+    text-decoration: underline;
+  }
+  
+  /* Form styles */
+  .register-form {
+    margin-bottom: 30px;
+  }
+  
+  .form-group {
+    margin-bottom: 20px;
+  }
+  
+  .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #374151;
+  }
+  
+  .form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s;
+  }
+  
+  .form-group input:focus {
+    outline: none;
+    border-color: #6a6ef6;
+    box-shadow: 0 0 0 3px rgba(106, 110, 246, 0.2);
+  }
+  
+  .form-help {
+    display: block;
+    margin-top: 6px;
+    color: #6b7280;
+    font-size: 14px;
+  }
+  
+  .error-message {
+    color: #ef4444;
+    font-size: 14px;
+    margin-top: 5px;
+  }
+  
+  /* Register button */
+  .btn-register {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #6a6ef6 0%, #4e54c8 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  
+  .btn-register:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(106, 110, 246, 0.3);
+  }
+  
+  .btn-register svg {
+    margin-left: 8px;
+    transition: transform 0.3s;
+  }
+  
+  .btn-register:hover svg {
+    transform: translateX(5px);
+  }
+  
+  /* Divider */
+  .register-divider {
+    position: relative;
+    text-align: center;
+    margin: 30px 0;
+  }
+  
+  .register-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #e5e7eb;
+  }
+  
+  .register-divider span {
+    position: relative;
+    background: white;
+    padding: 0 15px;
+    color: #6b7280;
+    font-size: 14px;
+  }
+  
+  /* Social login */
+  .social-login {
+    display: flex;
+    gap: 12px;
+  }
+  
+  .social-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: white;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  
+  .social-btn:hover {
+    background: #f9fafb;
+    transform: translateY(-2px);
+  }
+  
+  /* Responsive styles */
+  @media (max-width: 900px) {
+    .register-card {
+      flex-direction: column;
+      max-width: 500px;
+    }
+    
+    .register-card-left {
+      order: 2;
+    }
+    
+    .social-login {
+      flex-direction: column;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .register-card-left,
+    .register-card-right {
+      padding: 30px 20px;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Add floating animation to illustration
+    const illustration = document.querySelector('.register-illustration');
+    if (illustration) {
+      illustration.style.transition = 'transform 3s ease-in-out';
+      setInterval(() => {
+        illustration.style.transform = 'translateY(-10px)';
+        setTimeout(() => {
+          illustration.style.transform = 'translateY(0)';
+        }, 1500);
+      }, 3000);
+    }
+    
+    // Add focus effects to form inputs
+    const inputs = document.querySelectorAll('input');
+    inputs.forEach(input => {
+      input.addEventListener('focus', function() {
+        this.parentElement.classList.add('focused');
+      });
+      
+      input.addEventListener('blur', function() {
+        this.parentElement.classList.remove('focused');
+      });
+    });
+  });
+</script>
+</body>
+</html>

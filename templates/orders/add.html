@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Add Order{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-gradient-primary text-white rounded-top-4">
+                    <h4 class="mb-0"><i class="fas fa-plus-circle me-2"></i>Add Order (Admin)</h4>
+                </div>
+                <div class="card-body p-4">
+
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }} rounded-3">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+
+{% if order_success %}
+    <div class="alert alert-success rounded-3">
+        Order for <strong>{{ order_success.title }}</strong> (SKU: {{ order_success.sku }}) 
+        {% if order_success.action == "created" %}created{% else %}updated{% endif %} successfully.<br>
+        Quantity: {{ order_success.qty }} | Remaining Stock: {{ order_success.remaining_stock }}
+    </div>
+{% endif %}
+
+
+                    <form method="post">
+                        {% csrf_token %}
+                        {% for field in form %}
+                            <div class="mb-3">
+                                {{ field.label_tag }}
+                                {{ field }}
+                                {% if field.errors %}
+                                    <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-gradient-primary btn-lg">
+                                <i class="fas fa-paper-plane me-2"></i> Save Order
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="mt-4 text-center">
+                        <a class="btn btn-outline-secondary" href="{% url 'orders:list' %}">
+                            <i class="fas fa-list me-1"></i> Back to Order List
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.bg-gradient-primary { background: linear-gradient(90deg, #4e54c8, #8f94fb); }
+.btn-gradient-primary { background: linear-gradient(90deg, #4e54c8, #8f94fb); color: #fff; border: none; }
+.btn-gradient-primary:hover { opacity: 0.9; }
+input, select, textarea { border-radius: 0.375rem !important; padding: 0.75rem !important; }
+</style>
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+{% endblock %}

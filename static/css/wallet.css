@@ -1,0 +1,174 @@
+    :root {
+        --primary: #4361ee;
+        --primary-light: #4895ef;
+        --secondary: #3f37c9;
+        --success: #4cc9f0;
+        --warning: #f7b801;
+        --danger: #f72585;
+        --light: #f8f9fa;
+        --dark: #212529;
+        --gray: #6c757d;
+        --border: #e2e8f0;
+        --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.04);
+        --hover-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    body {
+        background-color: #f5f7fb;
+        color: #334155;
+        font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    
+    .wallet-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .wallet-header {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        box-shadow: var(--card-shadow);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .wallet-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 100%;
+        height: 200%;
+        background: rgba(255, 255, 255, 0.1);
+        transform: rotate(-15deg);
+    }
+    
+    .text-white-80 {
+        color: rgba(255, 255, 255, 0.8);
+    }
+    
+    .wallet-summary-badge {
+        position: relative;
+        z-index: 2;
+    }
+    
+    .balance-card {
+        background: white;
+        border-radius: 16px;
+        border: none;
+        box-shadow: var(--card-shadow);
+        transition: all 0.3s ease;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .balance-card:hover {
+        box-shadow: var(--hover-shadow);
+        transform: translateY(-5px);
+    }
+    
+    .balance-card::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+    }
+    
+    .balance-card.total::after {
+        background: linear-gradient(to right, var(--primary), var(--primary-light));
+    }
+    
+    .balance-card.cod::after {
+        background: linear-gradient(to right, var(--warning), #ffd166);
+    }
+    
+    .balance-card.online::after {
+        background: linear-gradient(to right, var(--success), #72ddf7);
+    }
+    
+    .balance-card .card-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+    }
+    
+    .balance-card.total .card-icon {
+        background: rgba(67, 97, 238, 0.1);
+        color: var(--primary);
+    }
+    
+    .balance-card.cod .card-icon {
+        background: rgba(247, 184, 1, 0.1);
+        color: var(--warning);
+    }
+    
+    .balance-card.online .card-icon {
+        background: rgba(76, 201, 240, 0.1);
+        color: var(--success);
+    }
+    
+    .balance-trend {
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 0.25rem 0.5rem;
+        border-radius: 20px;
+    }
+    
+    .balance-trend.positive {
+        background: rgba(52, 199, 89, 0.1);
+        color: #34c759;
+    }
+    
+    .balance-trend.negative {
+        background: rgba(255, 59, 48, 0.1);
+        color: #ff3b30;
+    }
+    
+    .balance-amount {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0.5rem 0;
+    }
+    
+    .transaction-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .transaction-icon.received {
+        background: rgba(52, 199, 89, 0.1);
+        color: #34c759;
+    }
+    
+    .transaction-icon.sent {
+        background: rgba(255, 59, 48, 0.1);
+        color: #ff3b30;
+    }
+    
+    @media (max-width: 768px) {
+        .balance-amount {
+            font-size: 1.5rem;
+        }
+        
+        .wallet-header {
+            padding: 1rem;
+        }
+        
+        .wallet-summary-badge {
+            margin-top: 1rem;
+        }
+    }
