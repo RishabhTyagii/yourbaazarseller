@@ -113,6 +113,6 @@ EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'yourbaazarseller@gmail.com'        # replace with your email
-EMAIL_HOST_PASSWORD = 'vilk whuy athm addz'       # use Gmail App Password (not regular password!)
+EMAIL_HOST_PASSWORD = '#'       # use Gmail App Password (not regular password!)
 
 
